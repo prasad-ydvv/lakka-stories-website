@@ -416,38 +416,37 @@ h1, h2, h3, h4, .brand strong, .footer-brand {
 }
 
 
-/* LAKKA STORIES — final header alignment refinement */
-header .nav,
-.nav {
-  padding: 15px 20px !important;
-  gap: 18px;
+/* LAKKA STORIES — compact, aligned premium header */
+header .nav {
+  padding: 12px 20px !important;
+  gap: 16px !important;
+  align-items: center;
 }
-.brand {
-  margin-left: 0;
+header .nav > .brand {
+  margin: 0;
   flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
-.brand-logo,
-.brand .brand-logo,
-.about-brand .brand-logo {
+header .nav .brand-logo {
   display: block;
   width: 130px !important;
   max-width: 100%;
   height: auto;
   max-height: 78px !important;
   object-fit: contain;
-  object-position: center;
+  object-position: left center;
   margin: 0;
 }
 @media (max-width: 700px) {
-  header .nav,
-  .nav {
-    padding: 14px 18px !important;
-    gap: 12px;
+  header .nav {
+    padding: 9px 16px !important;
+    gap: 10px !important;
+    min-height: 82px;
   }
-  .brand-logo,
-  .brand .brand-logo,
-  .about-brand .brand-logo {
-    width: 102px !important;
-    max-height: 62px !important;
+  header .nav .brand-logo {
+    width: 112px !important;
+    max-height: 68px !important;
   }
 }
