@@ -450,3 +450,140 @@ header .nav .brand-logo {
     max-height: 68px !important;
   }
 }
+
+
+/* LAKKA STORIES — balanced mobile brand bar and primary CTA */
+@media (max-width: 700px) {
+  header { width: 100%; }
+  header #siteNav,
+  header .nav {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 9px !important;
+    width: 100%;
+    min-height: 82px;
+    padding: 9px 13px !important;
+  }
+  header #siteNav > .brand,
+  header .nav > .brand {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0;
+  }
+  header #siteNav > .brand .brand-logo,
+  header .nav > .brand .brand-logo {
+    display: block;
+    width: min(100%, 190px) !important;
+    height: auto !important;
+    max-height: 64px !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+  header #siteNav > .mobile-cart-shortcut,
+  header .nav > .mobile-cart-shortcut {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 9px 11px !important;
+    border: 1px solid #e7d8c4;
+    border-radius: 7px;
+    background: #fffaf2;
+    color: #572329;
+    font: 600 12px/1.2 Georgia, serif;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 7px rgba(66,43,42,.045);
+  }
+  header #siteNav > .mobile-menu-toggle,
+  header .nav > .mobile-menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid #e7d8c4;
+    border-radius: 7px;
+    background: #fffaf2;
+    color: #572329;
+    box-shadow: 0 2px 7px rgba(66,43,42,.045);
+  }
+  header #siteNav > .mobile-menu-toggle span,
+  header .nav > .mobile-menu-toggle span {
+    width: 21px;
+    height: 2px;
+    margin: 3px 0;
+    border-radius: 2px;
+  }
+  body:has(.hero) .hero-copy > .actions {
+    display: flex !important;
+    width: 100%;
+    margin: 18px 0 0 !important;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  body:has(.hero) .hero-copy > .actions > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: min(220px, 100%);
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 13px 22px !important;
+    border-radius: 7px !important;
+    font-size: 13px;
+    line-height: 1.25;
+    letter-spacing: .01em;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 5px 13px rgba(87,35,41,.13);
+  }
+}
+@media (max-width: 370px) {
+  header #siteNav,
+  header .nav {
+    gap: 7px !important;
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+  }
+  header #siteNav > .mobile-cart-shortcut,
+  header .nav > .mobile-cart-shortcut {
+    min-width: 70px;
+    padding-right: 8px !important;
+    padding-left: 8px !important;
+    font-size: 11px;
+  }
+  header #siteNav > .brand .brand-logo,
+  header .nav > .brand .brand-logo {
+    max-height: 58px !important;
+  }
+  header #siteNav > .mobile-menu-toggle,
+  header .nav > .mobile-menu-toggle {
+    flex-basis: 42px;
+    width: 42px !important;
+    height: 44px !important;
+  }
+  body:has(.hero) .hero-copy > .actions > .btn {
+    min-width: min(205px, 100%);
+  }
+}
