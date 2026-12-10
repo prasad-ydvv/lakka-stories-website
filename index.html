@@ -2232,6 +2232,22 @@ footer{padding:26px 16px}
   </style>
 
 <style id="lakkastories-approved-logo">.brand-logo{display:block;width:118px;max-width:100%;height:auto;max-height:72px;object-fit:contain;margin:0 auto}.brand .brand-logo,.about-brand .brand-logo{width:118px}@media(max-width:700px){.brand-logo{width:92px;max-height:56px}.brand .brand-logo,.about-brand .brand-logo{width:92px}}</style>
+<style id="native-mobile-navigation">
+  details.mobile-navigation{display:contents}
+  details.mobile-navigation>summary{list-style:none}
+  details.mobile-navigation>summary::-webkit-details-marker{display:none}
+  details.mobile-navigation:not([open])>nav#mainNavigation{display:flex}
+  @media(max-width:700px){
+    .nav{position:relative}
+    details.mobile-navigation{display:block;position:static;flex:0 0 42px}
+    details.mobile-navigation>summary{display:block}
+    details.mobile-navigation:not([open])>nav#mainNavigation{display:none}
+    details.mobile-navigation[open]>nav#mainNavigation{display:flex}
+  }
+  @media(max-width:370px){
+    details.mobile-navigation{flex-basis:38px}
+  }
+</style>
 </head>
 <body>
   <div class="topline">Tradition, thoughtfully gifted.</div>
@@ -2239,10 +2255,12 @@ footer{padding:26px 16px}
     <div class="nav" id="siteNav">
       <a class="brand" href="#home" aria-label="LAKKA STORIES home"><img class="brand-logo" src="images/lakka-stories-logo.svg" alt="LAKKA STORIES — Tradition, Thoughtfully Gifted."></a>
       <a class="mobile-cart-shortcut" href="cart.html" aria-label="Open cart">Cart (<span data-cart-count>0</span>)</a>
-      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNavigation"><span></span><span></span><span></span></button>
-      <nav id="mainNavigation" aria-label="Main navigation">
+      <details class="mobile-navigation">
+        <summary class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-controls="mainNavigation"><span></span><span></span><span></span></summary>
+        <nav id="mainNavigation" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#collection">Collection</a><a href="about.html">Our Story</a><a href="#contact">Contact</a><a href="faq.html">FAQs</a><a href="bulk-gifting.html">Bulk Gifting</a><a href="track-order.html">Track Order</a><a class="cart-nav" href="cart.html">Cart (<span data-cart-count>0</span>)</a>
       </nav>
+      </details>
     </div>
   </header>
 
@@ -2642,25 +2660,14 @@ footer{padding:26px 16px}
 
   <script>
     (() => {
-      const menu = document.getElementById("siteNav");
-      const toggle = menu && menu.querySelector(".mobile-menu-toggle");
-      const navigation = document.getElementById("mainNavigation");
-      if (!menu || !toggle || !navigation) return;
-      const closeMenu = () => {
-        menu.classList.remove("menu-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open navigation menu");
-      };
-      toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("menu-open");
-        toggle.setAttribute("aria-expanded", String(isOpen));
-        toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      });
+      const menu = document.querySelector("#siteNav .mobile-navigation");
+      const navigation = menu && menu.querySelector("#mainNavigation");
+      if (!menu || !navigation) return;
       navigation.addEventListener("click", (event) => {
-        if (event.target.closest("a")) closeMenu();
+        if (event.target.closest("a")) menu.open = false;
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeMenu();
+        if (event.key === "Escape") menu.open = false;
       });
     })();
   </script>
